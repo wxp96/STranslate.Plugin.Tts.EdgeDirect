@@ -1,0 +1,22 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <sys:String x:Key="STranslate_Plugin_Tts_EdgeDirect_Mode">Engine Mode</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Tts_EdgeDirect_Mode_Description">Prefer free Edge Direct TTS and automatically fall back to Windows offline speech on error</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Tts_EdgeDirect_Mode_Fallback">Edge Direct (Auto Windows Offline Fallback)</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Tts_EdgeDirect_Mode_EdgeOnly">Edge Direct Only</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Tts_EdgeDirect_Mode_WindowsOnly">Windows Offline Only</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Tts_EdgeDirect_AutoSwitch">Auto-Switch Voice by Language</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Tts_EdgeDirect_AutoSwitch_Description">Automatically use Chinese voice for Chinese text and English voice for English text</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Tts_EdgeDirect_EnglishVoice">Edge English Voice</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Tts_EdgeDirect_ChineseVoice">Edge Chinese Voice</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Tts_EdgeDirect_Speed">Speed</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Tts_EdgeDirect_Pitch">Pitch (Edge)</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Tts_EdgeDirect_Timeout">Edge Timeout</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Tts_EdgeDirect_Timeout_Description">Falls back to Windows offline speech immediately after timeout</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Tts_EdgeDirect_WindowsVoice">Windows Offline Voice</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Tts_EdgeDirect_WindowsVoice_Description">Leave empty to auto-select an installed system voice by language</sys:String>
+
+</ResourceDictionary>

@@ -1,0 +1,10 @@
+{
+  "PluginID": "d8f4a2b1c9e34f68a7b2e5d1c3f90412",
+  "Name": "Edge Direct TTS",
+  "Description": "Free direct Microsoft Edge WebSocket TTS with automatic Windows offline speech fallback",
+  "Author": "community",
+  "Version": "1.0.0",
+  "Website": "https://github.com/STranslate/STranslate",
+  "ExecuteFileName": "STranslate.Plugin.Tts.EdgeDirect.dll",
+  "IconPath": "icon.png"
+}
