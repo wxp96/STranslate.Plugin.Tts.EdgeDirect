@@ -50,11 +50,7 @@ public class Main : ITtsPlugin
         try
         {
             var isChinese = ContainsChinese(trimmed);
-            var audioBytes = await SynthesizeAudioAsync(trimmed, isChinese, ct);
-            if (audioBytes.Length == 0)
-                return;
-
-            await Context.AudioPlayer.PlayAsync(audioBytes, ct);
+            await SpeakInternalAsync(trimmed, isChinese, ct);
         }
         finally
         {
@@ -65,28 +61,33 @@ public class Main : ITtsPlugin
         }
     }
 
-    private async Task<byte[]> SynthesizeAudioAsync(string text, bool isChinese, CancellationToken ct)
+    private async Task SpeakInternalAsync(string text, bool isChinese, CancellationToken ct)
     {
         if (Settings.Mode == TtsEngineMode.WindowsOfflineOnly)
         {
-            return await WindowsOfflineTtsClient.SynthesizeWavAsync(
+            await WindowsOfflineTtsClient.SpeakAsync(
                 text,
                 Settings.Speed,
                 Settings.WindowsVoiceName,
                 isChinese,
                 ct);
+            return;
         }
 
         var edgeVoice = ResolveEdgeVoice(isChinese);
         try
         {
-            return await EdgeTtsClient.SynthesizeMp3Async(
+            var mp3Bytes = await EdgeTtsClient.SynthesizeMp3Async(
                 text,
                 edgeVoice,
                 Settings.Speed,
                 Settings.Pitch,
                 Settings.TimeoutSeconds,
                 ct);
+            if (mp3Bytes.Length > 0)
+            {
+                await Context.AudioPlayer.PlayAsync(mp3Bytes, ct);
+            }
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)
         {
@@ -95,7 +96,7 @@ public class Main : ITtsPlugin
         catch (Exception ex) when (Settings.Mode == TtsEngineMode.EdgeDirectWithFallback)
         {
             Context.Logger.LogWarning(ex, "Edge Direct TTS failed; falling back to Windows offline speech.");
-            return await WindowsOfflineTtsClient.SynthesizeWavAsync(
+            await WindowsOfflineTtsClient.SpeakAsync(
                 text,
                 Settings.Speed,
                 Settings.WindowsVoiceName,

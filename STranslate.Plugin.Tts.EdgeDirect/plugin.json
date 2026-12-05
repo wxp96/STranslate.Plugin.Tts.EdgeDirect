@@ -3,7 +3,7 @@
   "Name": "Edge Direct TTS",
   "Description": "Free direct Microsoft Edge WebSocket TTS with automatic Windows offline speech fallback",
   "Author": "community",
-  "Version": "1.0.0",
+  "Version": "1.0.1",
   "Website": "https://github.com/STranslate/STranslate",
   "ExecuteFileName": "STranslate.Plugin.Tts.EdgeDirect.dll",
   "IconPath": "icon.png"

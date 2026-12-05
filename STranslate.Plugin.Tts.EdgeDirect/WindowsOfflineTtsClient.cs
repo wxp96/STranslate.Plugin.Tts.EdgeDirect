@@ -1,10 +1,9 @@
-using System.IO;
 using System.Speech.Synthesis;
 
 namespace STranslate.Plugin.Tts.EdgeDirect;
 
 /// <summary>
-/// Windows 原生离线语音合成（System.Speech），输出标准 PCM WAV 字节流，零网络依赖。
+/// Windows 原生离线语音合成（System.Speech），直接输出到默认音频设备，兼容所有 STranslate 版本且零网络依赖。
 /// </summary>
 internal static class WindowsOfflineTtsClient
 {
@@ -26,7 +25,7 @@ internal static class WindowsOfflineTtsClient
         }
     }
 
-    public static async Task<byte[]> SynthesizeWavAsync(
+    public static async Task SpeakAsync(
         string text,
         double speed,
         string? preferredVoiceName,
@@ -34,23 +33,21 @@ internal static class WindowsOfflineTtsClient
         CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(text))
-            return [];
+            return;
 
         cancellationToken.ThrowIfCancellationRequested();
 
-        var tcs = new TaskCompletionSource<byte[]>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var tcs = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
 
         _ = Task.Run(() =>
         {
             try
             {
                 using var synthesizer = new SpeechSynthesizer();
-                using var wavStream = new MemoryStream();
-
                 SelectBestVoice(synthesizer, preferredVoiceName, preferChinese);
                 synthesizer.Rate = MapSpeedToRate(speed);
                 synthesizer.Volume = 100;
-                synthesizer.SetOutputToWaveStream(wavStream);
+                synthesizer.SetOutputToDefaultAudioDevice();
 
                 using var reg = cancellationToken.Register(() =>
                 {
@@ -66,12 +63,7 @@ internal static class WindowsOfflineTtsClient
 
                 synthesizer.Speak(text);
                 cancellationToken.ThrowIfCancellationRequested();
-
-                var wavBytes = wavStream.ToArray();
-                if (wavBytes.Length == 0)
-                    throw new InvalidOperationException("Windows offline TTS produced empty audio.");
-
-                tcs.TrySetResult(wavBytes);
+                tcs.TrySetResult();
             }
             catch (OperationCanceledException)
             {
@@ -83,7 +75,7 @@ internal static class WindowsOfflineTtsClient
             }
         }, cancellationToken);
 
-        return await tcs.Task;
+        await tcs.Task;
     }
 
     private static void SelectBestVoice(SpeechSynthesizer synthesizer, string? preferredVoiceName, bool preferChinese)
